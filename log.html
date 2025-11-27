@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeyGifts Header and Notification</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet"> 
+    <style>
+        /* Basic Reset and Variables for easier adjustments */
+        :root {
+            --primary-color: #f7a80d; /* Yellow/Gold for 'Home' highlight */
+            --text-color: #333;
+            --background-light: #f5f5f5; /* Light gray for search box */
+            --site-name-font: 'Dancing Script', cursive; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, sans-serif;
+        }
+        
+        body {
+            /* To ensure the notification bar displays properly */
+            overflow-x: hidden; 
+        }
+
+        /* --- Main Header Container --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px; 
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        /* --- Left Section (Logo) --- */
+        .header-left {
+            display: flex;
+            align-items: center;
+            position: relative; 
+        }
+
+        .logo-container {
+            display: block;
+            text-decoration: none;
+            position: relative; 
+            margin-right: 20px;
+        }
+
+        .logo-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            /* Placeholder background/effect to mimic the original image */
+            background: radial-gradient(circle at 50% 50%, #f90000 0%, #a50000 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .site-name {
+            font-family: var(--site-name-font);
+            font-size: 28px;
+            color: var(--text-color);
+            position: absolute;
+            left: 5px; 
+            bottom: -35px; 
+            white-space: nowrap; 
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Navigation Links --- */
+        .header-nav {
+            flex-grow: 1;
+        }
+
+        .header-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-start;
+            gap: 35px;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 18px;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-nav .active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* --- Right Section (Search & User) --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Search Box Styling */
+        .search-box {
+            display: flex;
+            border: 1px solid #ccc; 
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--background-light);
+        }
+
+        .search-box input {
+            border: none;
+            padding: 10px 15px;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            width: 200px;
+        }
+        
+        .search-icon {
+            background: transparent;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* User Actions */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px; 
+        }
+
+        .user-profile {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            background-color: #4A90E2; 
+        }
+
+        .user-actions span {
+            font-size: 33px;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: color 0.2s;
+        }
+
+        .user-actions span:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Notification Bar Styling --- */
+        .notification-bar {
+            background-color: #f7d94f; /* Yellow color */
+            color: #333;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            margin-top: 0;
+            transition: all 0.4s ease-in-out; 
+            z-index: 100;
+        }
+
+        .notification-content {
+            max-width: 100%;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-package {
+            margin-right: 10px;
+        }
+
+        .notification-text {
+            line-height: 1.4;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            opacity: 0.8;
+            line-height: 1; 
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        /* --- State Class for Hiding --- */
+        .hidden {
+            /* Initially hide the bar and make sure it doesn't take up space */
+            height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            /* Set margin-bottom to 0 to prevent it from pushing content down */
+            margin-bottom: 0; 
+            overflow: hidden;
+            opacity: 0; 
+        }
+        /* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    
+    /* --- HEADER Adjustments --- */
+    .main-header {
+        /* Allow the header elements to wrap onto new lines */
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+        align-items: flex-start; 
+    }
+
+    .header-left {
+        /* Full width for the logo/name section to center it */
+        width: 100%; 
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    /* Hide the site name under the logo on small screens for cleaner look */
+    .header-left .site-name {
+        display: none;
+    }
+
+    .logo-image {
+        /* Slightly reduce logo size for mobile */
+        width: 80px;
+        height: 80px;
+    }
+
+    .header-nav {
+        /* Navigation takes the full width below the logo/search */
+        width: 100%; 
+        order: 3; /* Push nav down to the third row */
+        margin-top: 10px;
+    }
+
+    .header-nav ul {
+        /* Center navigation links and allow them to wrap */
+        justify-content: space-around;
+        gap: 5px; /* Reduce gap between links */
+        flex-wrap: wrap;
+    }
+    
+    .header-nav a {
+        font-size: 16px; /* Slightly smaller link text */
+    }
+
+    .header-right {
+        /* Place search and icons on the second row, spanning the width */
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        order: 2; 
+    }
+
+    .search-box {
+        /* Make the search box take up most of the space on this row */
+        flex-grow: 1; 
+    }
+    
+    .search-box input {
+        width: 100%;
+        min-width: unset;
+        padding: 8px 10px; /* Adjust padding */
+    }
+
+    .user-profile {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .user-actions span {
+        font-size: 28px; /* Adjust icon size */
+        gap: 8px; 
+    }
+    
+    /* --- NOTIFICATION BAR Adjustments --- */
+    .notification-bar {
+        padding: 10px 20px;
+        flex-direction: column; /* Stack content and close button */
+        align-items: stretch;
+    }
+
+    .notification-content {
+        max-width: 100%;
+        margin-right: 30px; /* Space for the close button which is now inline */
+    }
+    
+    .notification-title {
+        font-size: 1em;
+    }
+
+    .notification-text {
+        font-size: 13px;
+    }
+
+    .close-btn {
+        /* Position close button absolutely for better control */
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+    }
+}
+        /* --- Footer Styling --- */
+.main-footer {
+    /* Bright yellow background as seen in the image */
+    background-color: #f7d94f; 
+    color: #333;
+    padding-top: 50px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-content {
+    display: grid;
+    /* Define the 5 columns for the layout */
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr; 
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+    text-align: left;
+}
+
+/* --- Logo Column Styling --- */
+.footer-col.logo-col {
+    position: relative;
+}
+
+.footer-col .logo-container {
+    display: block;
+    text-decoration: none;
+    position: relative; 
+    /* Adjust positioning for the larger footer logo */
+    top: -10px; 
+}
+
+.footer-col .logo-image {
+    width: 120px; /* Larger logo size */
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    /* Placeholder background/effect to mimic the original image */
+    background: radial-gradient(circle at 50% 50%, #f90000 0%, #a50000 100%);
+}
+
+.footer-col .site-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px; /* Larger site name */
+    color: #333;
+    position: absolute;
+    left: 0; 
+    bottom: -40px; 
+    white-space: nowrap; 
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- The Logo Glowing Effect (Dark and Light) --- */
+.footer-logo-effect {
+    /* The primary effect is the box-shadow */
+    box-shadow: 
+        0 0 10px rgba(0, 0, 0, 0.5), /* Darker, inner shadow (The "Dark" part) */
+        0 0 30px var(--primary-color), /* Yellow/Gold glow (The "Light" part) */
+        0 0 50px var(--primary-color);
+}
+
+
+/* --- General Column Styling --- */
+.footer-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: white;
+}
+
+/* --- Contact Column Styling --- */
+.contact-col p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.social-icons {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    font-size: 30px;
+    color: #333; /* Dark color for icons */
+    /* Add a background and padding to make them look like buttons/icons */
+    background-color: white; 
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #333;
+    color: var(--primary-color);
+}
+
+/* --- Copyright Bar Styling --- */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 40px;
+    /* Slightly darker yellow for the bottom bar */
+    background-color: #f0c33a; 
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: 500;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    
+    /* --- HEADER Adjustments --- */
+    .main-header {
+        /* Allow the header elements to wrap */
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+        /* Aligns items to the top when wrapped */
+        align-items: flex-start; 
+    }
+
+    .header-left {
+        /* Full width for logo/name section */
+        width: 100%; 
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    /* Hide the site name under the logo on small screens for cleaner look */
+    .header-left .site-name {
+        display: none;
+    }
+
+    .header-nav {
+        /* Make navigation take up the full width below the logo */
+        width: 100%; 
+        order: 3; /* Push nav down to the third row */
+        margin-top: 10px;
+    }
+
+    .header-nav ul {
+        /* Center navigation links and allow them to wrap */
+        justify-content: space-around;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .header-right {
+        /* Center the search and icons side-by-side with appropriate spacing */
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        order: 2; /* Keep search and icons above the main nav links */
+    }
+
+    .search-box {
+        /* Make the search box take up more space */
+        flex-grow: 1; 
+    }
+    
+    .search-box input {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .user-actions {
+        /* Ensure icons are spaced out */
+        gap: 10px; 
+    }
+    
+    /* --- NOTIFICATION BAR Adjustments --- */
+    .notification-bar {
+        padding: 10px 20px;
+    }
+
+    .notification-content {
+        max-width: 85%;
+    }
+    
+    .notification-text {
+        font-size: 14px;
+    }
+
+
+    /* --- FOOTER Adjustments --- */
+    .footer-content {
+        /* Change the grid layout to a single column for stacking */
+        grid-template-columns: 1fr; 
+        padding: 0 20px 30px;
+        text-align: center;
+    }
+
+    .footer-heading {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+
+    .footer-col ul {
+        margin-bottom: 20px;
+    }
+
+    /* Logo column changes */
+    .footer-col.logo-col {
+        order: -1; /* Place the logo at the top */
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer-col .logo-container {
+        /* Center the logo and name */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: static; /* Remove absolute positioning */
+    }
+
+    .footer-col .site-name {
+        position: static; /* Remove absolute positioning */
+        margin-top: 10px;
+    }
+    
+    /* Contact column changes */
+    .contact-col p {
+        /* Center contact info */
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center; /* Center social media icons */
+        margin-top: 10px;
+    }
+    
+    .footer-bottom {
+        padding: 15px 20px;
+    }
+}
+/* --- Global Containers and Layout --- */
+.account-container {
+    width: 900px;
+    max-width: 95%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    position: relative; /* Crucial for positioning the success box */
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 50px;
+}
+
+.content-area {
+    flex-grow: 1;
+}
+
+/* --- Sidebar and Button Styles (Consistent Look) --- */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.button {
+    text-decoration: none;
+    display: block;
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #000;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 0 #000; /* Distinct shadow style */
+    transition: all 0.2s;
+}
+
+.button.yellow {
+    background-color: #ffc900;
+    color: #000;
+}
+
+.button.black {
+    background-color: #000;
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Different shadow for active state */
+}
+
+/* --- Form and Logout View Styles --- */
+.account-view {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row > .input-group {
+    width: 50%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #000;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.update-change-btn, .logout-button {
+    width: 200px;
+}
+
+/* Logout Confirmation Styling */
+.logout-confirmation-area {
+    padding-top: 50px;
+    align-items: flex-start;
+}
+
+/* --- Logout Success Box Styling --- */
+.success-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 20px;
+    background-color: #ffc900; 
+    color: #000;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    transition: opacity 0.3s;
+}
+.hidden-box {
+    display: none;
+    opacity: 0;
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-left">
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="VibeyGifts Logo" class="logo-image">
+                <span class="site-name">VibeyGifts</span>
+            </a>
+        </div>
+
+        <nav class="header-nav">
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="cat.html">Categories</a></li>
+                <li><a href="gal.html">Gallery</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="cont.html">Contact us</a></li>
+                <li><a href="about.html">About us</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">&#x1F50D;</button> 
+            </div>
+
+            <div class="user-actions">
+                <a href="pf.html">
+  <img src="pf.png" alt="User Profile" class="user-profile">
+</a>
+
+<a href="wish.html">
+  <span class="icon-heart">&#x2665;</span> 
+</a>
+<a href="cart.html">
+  <span class="icon-cart">&#x1F6D2;</span> 
+</a>
+                <span class="icon-bell" id="notification-bell">&#x1F514;</span> 
+            </div>
+        </div>
+    </header>
+
+    <div id="delivery-notification" class="notification-bar hidden">
+        <div class="notification-content">
+            <p class="notification-title">
+                <span class="icon-package">&#x1F4E6;</span> 
+                **Order/Delivery Notifications**
+            </p>
+            <p class="notification-text">
+                We offer fast and reliable delivery to ensure your gifts arrive fresh, on time, and beautifully packaged. Choose from standard, express, or same-day delivery options at checkout.
+            </p>
+        </div>
+        <button class="close-btn" id="close-notification-btn">&times;</button>
+    </div>
+
+<div class="account-container">
+    <h1 class="page-title">My Account</h1>
+
+    <div id="logout-success-box" class="success-box hidden-box">
+        Logout Successfully
+    </div>
+    
+    <div id="content-wrapper" class="content-wrapper">
+        
+        <div class="sidebar-nav">
+            <a href="pf.html" class="button black nav-btn" data-target="personal-info">Personal Information</a>
+            <a href="order.html" class="button yellow nav-btn" data-target="my-order">My Order</a>
+            <a href="pass.html" class="button yellow nav-btn" data-target="password-manager">Password Manager</a>
+            <a href="log.html" class="button yellow nav-btn" data-target="logout-confirm">Logout</a>
+        </div>
+
+        <div class="content-area">
+            
+            <form id="personal-info" class="account-view">
+                <div class="form-row">
+                    <div class="input-group"><label>First Name</label><input type="text" placeholder="First Name"></div>
+                    <div class="input-group"><label>Last Name</label><input type="text" placeholder="Last Name"></div>
+                </div>
+                <div class="input-group"><label>E-mail</label><input type="email" placeholder="E-mail"></div>
+                <div class="input-group"><label>Phone</label><input type="tel" placeholder="Phone"></div>
+                <div class="input-group"><label>Gender</label><input type="text" placeholder="Gender"></div>
+                <div class="form-actions">
+                    <button type="submit" class="button yellow update-change-btn">Update Change</button>
+                </div>
+            </form>
+
+            <div id="logout-confirm" class="account-view hidden">
+                <div class="logout-confirmation-area">
+                    <h2 class="logout-heading">Log Out</h2>
+                    <p class="logout-text">Are you sure, you want to log out?</p>
+                    <button id="yes-logout-btn" class="button yellow logout-button">Yes, Logout</button>
+                </div>
+            </div>
+
+            <div id="my-order" class="account-view hidden">...</div>
+            <div id="password-manager" class="account-view hidden">...</div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const views = document.querySelectorAll('.account-view');
+        const logoutBtn = document.getElementById('yes-logout-btn');
+        const contentWrapper = document.getElementById('content-wrapper');
+        const successBox = document.getElementById('logout-success-box');
+        
+        const redirectDelay = 2000; // 2 seconds
+
+        // Function to switch between views and update sidebar highlighting
+        function switchView(targetId, clickedButton) {
+            // 1. Hide all content views
+            views.forEach(view => view.classList.add('hidden'));
+
+            // 2. Show the target view
+            const targetView = document.getElementById(targetId);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+
+            // 3. Update sidebar button styling
+            navButtons.forEach(btn => {
+                btn.classList.remove('black');
+                btn.classList.add('yellow');
+            });
+
+            // 4. Highlight the clicked button
+            clickedButton.classList.remove('yellow');
+            clickedButton.classList.add('black');
+        }
+
+        // --- Sidebar Navigation Setup ---
+        navButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                switchView(targetId, this);
+            });
+        });
+        
+        // Ensure 'Personal Information' is the initial active view
+        const initialButton = document.querySelector('[data-target="personal-info"]');
+        if (initialButton) {
+             switchView('personal-info', initialButton); 
+        }
+
+
+        // --- Logout Functionality ---
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                // 1. Hide the entire content wrapper
+                contentWrapper.style.display = 'none';
+
+                // 2. Show the success box
+                successBox.classList.remove('hidden-box');
+                // Use a small timeout to trigger the CSS transition/opacity change
+                setTimeout(() => {
+                    successBox.style.opacity = 1;
+                }, 10); 
+                
+                // 3. Redirect after the delay
+                setTimeout(() => {
+                    window.location.href = 'home.html'; // Redirect to the specified page
+                }, redirectDelay);
+            });
+        }
+    });
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Get elements by their IDs
+            const bellIcon = document.getElementById('notification-bell');
+            const notificationBar = document.getElementById('delivery-notification');
+            const closeButton = document.getElementById('close-notification-btn');
+
+            // 2. Function to toggle the bar's visibility
+            function toggleNotificationBar() {
+                // The .hidden class controls whether it is visible or not
+                notificationBar.classList.toggle('hidden');
+            }
+
+            // 3. Event Listeners
+            
+            // Toggle visibility when the bell icon is clicked
+            if (bellIcon) {
+                bellIcon.addEventListener('click', toggleNotificationBar);
+            }
+            
+            // Hide the bar when the 'X' button is clicked
+            if (closeButton) {
+                closeButton.addEventListener('click', () => {
+                    notificationBar.classList.add('hidden'); 
+                });
+            }
+
+            console.log("Header interactivity scripts loaded.");
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-col logo-col">
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="VibeyGifts Logo" class="logo-image footer-logo-effect">
+                <span class="site-name">VibeyGifts</span>
+            </a>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3 class="footer-heading">Our information</h3>
+            <ul>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col contact-col">
+            <p><strong>Mobile:</strong> 123-456-789</p>
+            <p><strong>Email:</strong> Vibeygif@gmail.com</p>
+            <p><strong>Address:</strong> 12, north city-001</p>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp">&#x1F4F1;</a> <a href="#" class="social-icon facebook">&#x1F4F7;</a> <a href="#" class="social-icon instagram">&#x1F30C;</a> </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2025 Giftey. co. All rights reserved. 
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+</html>

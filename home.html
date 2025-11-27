@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeyGifts Header and Notification</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet"> 
+    <style>
+        /* Basic Reset and Variables for easier adjustments */
+        :root {
+            --primary-color: #f7a80d; /* Yellow/Gold for 'Home' highlight */
+            --text-color: #333;
+            --background-light: #f5f5f5; /* Light gray for search box */
+            --site-name-font: 'Dancing Script', cursive; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Poppins, sans-serif;
+        }
+        
+        body {
+            /* To ensure the notification bar displays properly */
+            overflow-x: hidden; 
+        }
+
+        /* --- Main Header Container --- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px; 
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        /* --- Left Section (Logo) --- */
+        .header-left {
+            display: flex;
+            align-items: center;
+            position: relative; 
+        }
+
+        .logo-container {
+            display: block;
+            text-decoration: none;
+            position: relative; 
+            margin-right: 20px;
+        }
+
+        .logo-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            /* Placeholder background/effect to mimic the original image */
+            background: radial-gradient(circle at 50% 50%, #f90000 0%, #a50000 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .site-name {
+            font-family: var(--site-name-font);
+            font-size: 28px;
+            color: var(--text-color);
+            position: absolute;
+            left: 5px; 
+            bottom: -35px; 
+            white-space: nowrap; 
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Navigation Links --- */
+        .header-nav {
+            flex-grow: 1;
+        }
+
+        .header-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-start;
+            gap: 35px;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 18px;
+            font-weight: bold;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-nav .active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* --- Right Section (Search & User) --- */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Search Box Styling */
+        .search-box {
+            display: flex;
+            border: 1px solid #ccc; 
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--background-light);
+        }
+
+        .search-box input {
+            border: none;
+            padding: 10px 15px;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            width: 200px;
+        }
+        
+        .search-icon {
+            background: transparent;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* User Actions */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px; 
+        }
+
+        .user-profile {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            background-color: #4A90E2; 
+        }
+
+        .user-actions span {
+            font-size: 33px;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: color 0.2s;
+        }
+
+        .user-actions span:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Notification Bar Styling --- */
+        .notification-bar {
+            background-color: #f7d94f; /* Yellow color */
+            color: #333;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            margin-top: 0;
+            transition: all 0.4s ease-in-out; 
+            z-index: 100;
+        }
+
+        .notification-content {
+            max-width: 100%;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-package {
+            margin-right: 10px;
+        }
+
+        .notification-text {
+            line-height: 1.4;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            opacity: 0.8;
+            line-height: 1; 
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        /* --- State Class for Hiding --- */
+        .hidden {
+            /* Initially hide the bar and make sure it doesn't take up space */
+            height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            /* Set margin-bottom to 0 to prevent it from pushing content down */
+            margin-bottom: 0; 
+            overflow: hidden;
+            opacity: 0; 
+        }
+        /* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    
+    /* --- HEADER Adjustments --- */
+    .main-header {
+        /* Allow the header elements to wrap onto new lines */
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+        align-items: flex-start; 
+    }
+
+    .header-left {
+        /* Full width for the logo/name section to center it */
+        width: 100%; 
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    /* Hide the site name under the logo on small screens for cleaner look */
+    .header-left .site-name {
+        display: none;
+    }
+
+    .logo-image {
+        /* Slightly reduce logo size for mobile */
+        width: 80px;
+        height: 80px;
+    }
+
+    .header-nav {
+        /* Navigation takes the full width below the logo/search */
+        width: 100%; 
+        order: 3; /* Push nav down to the third row */
+        margin-top: 10px;
+    }
+
+    .header-nav ul {
+        /* Center navigation links and allow them to wrap */
+        justify-content: space-around;
+        gap: 5px; /* Reduce gap between links */
+        flex-wrap: wrap;
+    }
+    
+    .header-nav a {
+        font-size: 16px; /* Slightly smaller link text */
+    }
+
+    .header-right {
+        /* Place search and icons on the second row, spanning the width */
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        order: 2; 
+    }
+
+    .search-box {
+        /* Make the search box take up most of the space on this row */
+        flex-grow: 1; 
+    }
+    
+    .search-box input {
+        width: 100%;
+        min-width: unset;
+        padding: 8px 10px; /* Adjust padding */
+    }
+
+    .user-profile {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .user-actions span {
+        font-size: 28px; /* Adjust icon size */
+        gap: 8px; 
+    }
+    
+    /* --- NOTIFICATION BAR Adjustments --- */
+    .notification-bar {
+        padding: 10px 20px;
+        flex-direction: column; /* Stack content and close button */
+        align-items: stretch;
+    }
+
+    .notification-content {
+        max-width: 100%;
+        margin-right: 30px; /* Space for the close button which is now inline */
+    }
+    
+    .notification-title {
+        font-size: 1em;
+    }
+
+    .notification-text {
+        font-size: 13px;
+    }
+
+    .close-btn {
+        /* Position close button absolutely for better control */
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+    }
+}
+        /* --- Footer Styling --- */
+.main-footer {
+    /* Bright yellow background as seen in the image */
+    background-color: #f7d94f; 
+    color: #333;
+    padding-top: 50px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-content {
+    display: grid;
+    /* Define the 5 columns for the layout */
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr; 
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+    text-align: left;
+}
+
+/* --- Logo Column Styling --- */
+.footer-col.logo-col {
+    position: relative;
+}
+
+.footer-col .logo-container {
+    display: block;
+    text-decoration: none;
+    position: relative; 
+    /* Adjust positioning for the larger footer logo */
+    top: -10px; 
+}
+
+.footer-col .logo-image {
+    width: 120px; /* Larger logo size */
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    /* Placeholder background/effect to mimic the original image */
+    background: radial-gradient(circle at 50% 50%, #f90000 0%, #a50000 100%);
+}
+
+.footer-col .site-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px; /* Larger site name */
+    color: #333;
+    position: absolute;
+    left: 0; 
+    bottom: -40px; 
+    white-space: nowrap; 
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- The Logo Glowing Effect (Dark and Light) --- */
+.footer-logo-effect {
+    /* The primary effect is the box-shadow */
+    box-shadow: 
+        0 0 10px rgba(0, 0, 0, 0.5), /* Darker, inner shadow (The "Dark" part) */
+        0 0 30px var(--primary-color), /* Yellow/Gold glow (The "Light" part) */
+        0 0 50px var(--primary-color);
+}
+
+
+/* --- General Column Styling --- */
+.footer-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: white;
+}
+
+/* --- Contact Column Styling --- */
+.contact-col p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.social-icons {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    font-size: 30px;
+    color: #333; /* Dark color for icons */
+    /* Add a background and padding to make them look like buttons/icons */
+    background-color: white; 
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #333;
+    color: var(--primary-color);
+}
+
+/* --- Copyright Bar Styling --- */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 40px;
+    /* Slightly darker yellow for the bottom bar */
+    background-color: #f0c33a; 
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 5px;
+    font-weight: 500;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    
+    /* --- HEADER Adjustments --- */
+    .main-header {
+        /* Allow the header elements to wrap */
+        flex-wrap: wrap; 
+        padding: 15px 20px;
+        /* Aligns items to the top when wrapped */
+        align-items: flex-start; 
+    }
+
+    .header-left {
+        /* Full width for logo/name section */
+        width: 100%; 
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    /* Hide the site name under the logo on small screens for cleaner look */
+    .header-left .site-name {
+        display: none;
+    }
+
+    .header-nav {
+        /* Make navigation take up the full width below the logo */
+        width: 100%; 
+        order: 3; /* Push nav down to the third row */
+        margin-top: 10px;
+    }
+
+    .header-nav ul {
+        /* Center navigation links and allow them to wrap */
+        justify-content: space-around;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .header-right {
+        /* Center the search and icons side-by-side with appropriate spacing */
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        order: 2; /* Keep search and icons above the main nav links */
+    }
+
+    .search-box {
+        /* Make the search box take up more space */
+        flex-grow: 1; 
+    }
+    
+    .search-box input {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .user-actions {
+        /* Ensure icons are spaced out */
+        gap: 10px; 
+    }
+    
+    /* --- NOTIFICATION BAR Adjustments --- */
+    .notification-bar {
+        padding: 10px 20px;
+    }
+
+    .notification-content {
+        max-width: 85%;
+    }
+    
+    .notification-text {
+        font-size: 14px;
+    }
+
+
+    /* --- FOOTER Adjustments --- */
+    .footer-content {
+        /* Change the grid layout to a single column for stacking */
+        grid-template-columns: 1fr; 
+        padding: 0 20px 30px;
+        text-align: center;
+    }
+
+    .footer-heading {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-size: 1.2em;
+    }
+
+    .footer-col ul {
+        margin-bottom: 20px;
+    }
+
+    /* Logo column changes */
+    .footer-col.logo-col {
+        order: -1; /* Place the logo at the top */
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer-col .logo-container {
+        /* Center the logo and name */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: static; /* Remove absolute positioning */
+    }
+
+    .footer-col .site-name {
+        position: static; /* Remove absolute positioning */
+        margin-top: 10px;
+    }
+    
+    /* Contact column changes */
+    .contact-col p {
+        /* Center contact info */
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center; /* Center social media icons */
+        margin-top: 10px;
+    }
+    
+    .footer-bottom {
+        padding: 15px 20px;
+    }
+}
+/* ------------------------------------ */
+/* --- NEW Flashing Keyframes --- */
+/* ------------------------------------ */
+@keyframes flashing-border {
+    /* Fast on/off effect */
+    0%, 100% { 
+        /* Light OFF (no shadow) */
+        box-shadow: none;
+    }
+    50% { 
+        /* Light ON (bright shadow) */
+        box-shadow: 
+            0 0 10px 5px #fffa65, /* Yellow glow */
+            0 0 20px 10px #ff3b3b; /* Red secondary glow */
+    }
+}
+
+/* ------------------------------------ */
+/* --- Keyframes for Blinking/Flashing Effects --- */
+/* ------------------------------------ */
+
+/* 1. Subtle image pulse (for background) */
+@keyframes image-pulse {
+    /* Uses steps for a sharper on/off light-switch feel */
+    0% { filter: brightness(1); }
+    50% { filter: brightness(0.7); } /* Slightly darker 'off' state */
+    100% { filter: brightness(1); }
+}
+
+/* 2. Inner Light Flash Effect (main on/off effect) */
+@keyframes inner-flash {
+    0%, 100% {
+        opacity: 0; /* Light is off/invisible */
+    }
+    10% {
+        opacity: 0.8; /* Quick, bright flash */
+        background-color: rgba(255, 255, 255, 0.9); /* White light color */
+    }
+    20% {
+        opacity: 0; /* Light is off again */
+    }
+    /* Stays off for the remainder of the cycle */
+}
+
+
+/* ------------------------------------ */
+/* --- Banner Section Styles --- */
+/* ------------------------------------ */
+
+.hero-banner-section {
+    position: relative;
+    width: 100%;
+    background-color: var(--primary-yellow); 
+    height: 350px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    /* Apply the slower image pulse to the entire container */
+    animation: image-pulse 6s infinite alternate steps(1, end); 
+}
+
+/* Add the INNER FLASH EFFECT using a pseudo-element */
+.hero-banner-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15; /* Sits above background but below text/content */
+    pointer-events: none; /* Allows clicks to pass through */
+    
+    /* Apply the inner flash animation (the "light on/off" effect) */
+    animation: inner-flash 4s ease-out infinite; /* Flash once every 4 seconds */
+}
+
+
+/* 1. Background Image with Dark/Light Effect */
+.banner-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Placeholder: Replace 'hban.png' with your actual background image URL */
+    background: url('hban.png') no-repeat center center/cover;
+}
+
+/* 2. Banner Content Wrapper (for centering and layout) */
+.banner-content-wrapper {
+    position: relative;
+    z-index: 20; /* Ensure content is above the new flash overlay (z-index: 15) */
+    width: 100%;
+    max-width: 1200px;
+    min-height: 250px; 
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+/* 3. Left Side Image (People with Gifts) - WITHOUT BACKGROUND */
+.banner-image-people {
+    width: 50%;
+    height: 100%;
+    /* Placeholder: Replace '#' with your actual people image URL */
+    background: url('#') no-repeat left center/contain;
+    position: absolute;
+    left: 0;
+    bottom: 0; 
+    z-index: 5; /* Remains below text and flash */
+}
+
+/* 4. Right Side Text Area */
+.banner-text-area {
+    width: 50%;
+    max-width: 550px;
+    color: white; 
+    text-align: left;
+    margin-left: auto; 
+    z-index: 25; /* Ensure text is on top */
+}
+
+.banner-text-area h1 {
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+}
+
+.banner-text-area p {
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* 5. Action Buttons */
+.banner-actions {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.explore-btn {
+    background-color: var(--primary-yellow); 
+    color: #333;
+    border: none;
+}
+
+.explore-btn:hover {
+    background-color: #e5a400;
+    transform: translateY(-2px);
+}
+
+.enquiry-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid white; 
+    padding: 11px 24px; 
+}
+
+.enquiry-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 6. Ratings and Avatars */
+.banner-ratings {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatars {
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background-color: #555;
+    color: white;
+    text-align: center;
+    line-height: 35px;
+    font-weight: bold;
+    font-size: 14px;
+    display: block;
+    object-fit: cover;
+}
+
+.avatar.shifted {
+    margin-left: -15px; 
+}
+
+.ratings-text {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.ratings-text strong {
+    font-size: 1.2em;
+    display: block;
+}
+
+/* ------------------------------------ */
+/* --- Media Query Adjustments --- */
+/* ------------------------------------ */
+
+@media (max-width: 1024px) {
+    .hero-banner-section {
+        height: 400px;
+    }
+
+    .banner-content-wrapper {
+        padding: 0 20px;
+    }
+
+    .banner-text-area {
+        width: 100%; 
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .banner-image-people {
+        display: none; 
+    }
+    
+    .banner-actions {
+        justify-content: center;
+    }
+
+    .banner-ratings {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-banner-section {
+        height: 350px;
+    }
+
+    .banner-text-area h1 {
+        font-size: 2.5em;
+    }
+
+    .banner-text-area p {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+    
+    .banner-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 80%;
+        text-align: center;
+    }
+}
+/* Basic Reset/Container setup (assuming a standard structure) */
+/*
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+*/
+
+/* --- Section Styling --- */
+.why-choose-us-section {
+    padding: 60px 0; /* Adjust padding as needed */
+    text-align: center;
+    background-color: #ffffff; /* White background */
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 50px;
+}
+
+/* --- Feature Cards Layout --- */
+.feature-cards-container {
+    display: flex;
+    justify-content: space-around; /* Space items evenly */
+    gap: 20px;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 250px; /* Limit the width of each card */
+    text-align: center;
+}
+
+/* --- Card Image Styling --- */
+.card-image-wrapper {
+    width: 200px; /* Fixed size for the visible image area */
+    height: 220px;
+    overflow: hidden;
+    border-radius: 20px; /* Matches the rounded corners in the image */
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow around the image container */
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the wrapper without stretching */
+    display: block;
+}
+
+/* --- Card Text Styling --- */
+.card-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333333;
+}
+
+/* --- Responsive Adjustments (for smaller screens) --- */
+@media (max-width: 1024px) {
+    .feature-cards-container {
+        justify-content: center; /* Center cards when they start wrapping */
+    }
+    .feature-card {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .section-title {
+        font-size: 28px;
+    }
+    .card-image-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+}
+/* Ensure a container is defined for responsiveness */
+/*
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+*/
+
+/* --- Section Styling --- */
+.featured-collections-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #f8f8f8; /* Light background */
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 50px;
+}
+
+/* --- Product Cards Layout --- */
+.product-cards-container {
+    display: flex;
+    justify-content: center; /* Center cards */
+    flex-wrap: wrap; /* Allow wrapping */
+    gap: 30px; /* Space between cards */
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 20px; /* Matches the image */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    width: 280px; /* Fixed width for consistency */
+    padding-bottom: 20px; /* Padding for text and buttons */
+    text-align: left;
+    overflow: hidden; /* Ensures rounded corners */
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Lift card on hover */
+}
+
+/* --- Card Image Wrapper (for positioning heart) --- */
+.card-image-wrapper {
+    position: relative; /* Essential for positioning the heart icon */
+    width: 100%;
+    height: 250px; /* Fixed height for image */
+    overflow: hidden;
+    border-radius: 20px 20px 0 0; /* Rounded top corners */
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Heart Icon Styling --- */
+.heart-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+    border-radius: 50%; /* Circular background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    z-index: 10; /* Ensure it's above the image */
+}
+
+.heart-icon:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.05);
+}
+
+.heart-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: #333; /* Default border color */
+    stroke-width: 2;
+    fill: none; /* Default to hollow heart */
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+/* --- Liked State for Heart Icon --- */
+.heart-icon.liked svg {
+    fill: #ff0000; /* Fill with red when liked */
+    stroke: #ff0000; /* Red stroke when liked */
+}
+
+/* --- Product Details --- */
+.product-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #333;
+    margin: 15px 20px 5px 20px;
+}
+
+.product-price {
+    font-size: 1em;
+    font-weight: 500;
+    color: #e74c3c; /* Red color for price */
+    margin: 0 20px 20px 20px;
+}
+
+.product-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 0 20px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    flex: 1; /* Make buttons take equal width */
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.shop-now {
+    background-color: #f0c33a; /* Yellow background */
+    color: #333;
+    border: none;
+}
+
+.shop-now:hover {
+    background-color: #e5a400;
+}
+
+.customize {
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.customize:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .product-cards-container {
+        flex-direction: column; /* Stack cards vertically on smaller screens */
+        align-items: center;
+    }
+
+    .product-card {
+        width: 90%; /* Make cards wider on small screens */
+        max-width: 350px;
+    }
+}
+/* Define the colors used in the section */
+:root {
+    --black-text: #000000;
+    --yellow-accent: #ffc300; /* Used for COLLECTIONS */
+    --red-discount: #e74c3c; /* Used for 30% */
+}
+
+/* ------------------------------------ */
+/* --- Special Offer Section Styles --- */
+/* ------------------------------------ */
+
+.special-offer-section {
+    padding: 80px 0; /* Vertical spacing */
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.special-offer-section .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--black-text);
+    margin-bottom: 50px;
+}
+
+/* Container for text and graphic columns */
+.offer-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: left;
+}
+
+/* --- Left Column: Text Area --- */
+.offer-text-area {
+    flex: 1; /* Takes up available space */
+    max-width: 60%;
+    padding-right: 40px;
+}
+
+.discount-header {
+    font-size: 4.5em; /* Large size for the main header text */
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+/* Individual text styling */
+.season-text, .get-text {
+    color: var(--black-text);
+}
+
+.collections-text {
+    color: var(--yellow-accent);
+}
+
+.discount-percent {
+    color: var(--red-discount);
+}
+
+.offer-tagline {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--black-text);
+    margin-bottom: 20px;
+}
+
+.offer-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555555;
+}
+
+/* --- Right Column: Graphic Area --- */
+.offer-graphic-area {
+    flex-shrink: 0; /* Prevents the graphic from shrinking */
+    width: 300px; /* Fixed size for the graphic container */
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.offer-graphic {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .offer-content-wrapper {
+        flex-direction: column; /* Stack vertically */
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .offer-text-area {
+        max-width: 100%;
+        padding-right: 0;
+        order: 2; /* Move text below graphic on small screens */
+    }
+
+    .offer-graphic-area {
+        order: 1; /* Move graphic above text on small screens */
+        margin-bottom: 40px;
+        width: 250px;
+        height: 250px;
+    }
+
+    .discount-header {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 576px) {
+    .offer-content-wrapper {
+        padding: 0 15px;
+    }
+    .discount-header {
+        font-size: 2.5em;
+    }
+    .offer-tagline {
+        font-size: 1.2em;
+    }
+}
+/* ------------------------------------ */
+/* --- FAQ Section Styles --- */
+/* ------------------------------------ */
+
+.faq-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #f8f8f8; /* Light background */
+}
+
+.faq-section .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 40px;
+}
+
+.faq-accordion-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px; /* Large rounded border for the container */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 0 30px; /* Inner padding to match the design */
+}
+
+/* Individual FAQ Item Styling */
+.faq-item {
+    list-style: none; /* Removes default list marker */
+    padding: 10px 0;
+}
+
+/* Summary element (the clickable question) */
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    padding: 15px 0;
+}
+
+/* Hide the default triangle marker for the details element */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.faq-item summary::marker {
+    display: none;
+}
+
+.question-number {
+    margin-right: 8px;
+    color: #000000; /* Ensure number is black */
+}
+
+/* Dropdown Arrow Icon Styling */
+.dropdown-icon {
+    margin-left: 20px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: #333;
+    fill: none;
+}
+
+/* Rotate the icon when the details is open */
+.faq-item[open] .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* The Answer Content */
+.faq-answer {
+    padding: 5px 0 20px 30px; /* Padding below question number */
+    font-size: 1em;
+    color: #555;
+    line-height: 1.6;
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+/* Horizontal Divider Styling */
+.faq-divider {
+    border: none;
+    border-top: 1px solid #f0f0f0; /* Light gray divider line */
+    margin: 0;
+}
+
+/* Override the border-top for the first item and border-bottom for the last */
+.faq-item:first-of-type {
+    padding-top: 0;
+}
+.faq-item:last-of-type {
+    padding-bottom: 0;
+}
+</style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-left">
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="VibeyGifts Logo" class="logo-image">
+                <span class="site-name">VibeyGifts</span>
+            </a>
+        </div>
+
+        <nav class="header-nav">
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="cat.html">Categories</a></li>
+                <li><a href="gal.html">Gallery</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="cont.html">Contact us</a></li>
+                <li><a href="about.html">About us</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button type="submit" class="search-icon">&#x1F50D;</button> 
+            </div>
+
+            <div class="user-actions">
+                <a href="pf.html">
+  <img src="pf.png" alt="User Profile" class="user-profile">
+</a>
+<a href="wish.html">
+  <span class="icon-heart">&#x2665;</span> 
+</a>
+<a href="cart.html">
+  <span class="icon-cart">&#x1F6D2;</span> 
+</a>
+                <span class="icon-bell" id="notification-bell">&#x1F514;</span> 
+            </div>
+        </div>
+    </header>
+
+    <div id="delivery-notification" class="notification-bar hidden">
+        <div class="notification-content">
+            <p class="notification-title">
+                <span class="icon-package">&#x1F4E6;</span> 
+                **Order/Delivery Notifications**
+            </p>
+            <p class="notification-text">
+                We offer fast and reliable delivery to ensure your gifts arrive fresh, on time, and beautifully packaged. Choose from standard, express, or same-day delivery options at checkout.
+            </p>
+        </div>
+        <button class="close-btn" id="close-notification-btn">&times;</button>
+    </div>
+
+    <section class="hero-banner-section">
+        <div class="banner-bg-overlay"></div>
+        
+        <div class="banner-content-wrapper">
+            <div class="banner-image-people"></div>
+
+            <div class="banner-text-area">
+                <h1>Wrapped with Love</h1>
+                <p>Every gift tells a story – add your personal touch with thoughtful wrapping and heartfelt notes</p>
+                
+                <div class="banner-actions">
+                    <a href="cat.html" class="action-btn explore-btn">Explore now</a>
+                    <a href="end.html" class="action-btn enquiry-btn">Enquiry</a>
+                </div>
+
+                <div class="banner-ratings">
+                    <div class="user-avatars">
+                        <img src="c1.jpg" alt="User 1" class="avatar">
+                        <img src="c2.jpg" alt="User 2" class="avatar shifted">
+                        <img src="c3.jpg" alt="User 3" class="avatar shifted"> 
+                        <span class="avatar count shifted">+</span>
+                    </div>
+                    <p class="ratings-text">
+                        <strong>4.9k Ratings+</strong><br>
+                        <small>Trusted by 56k customers</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="why-choose-us-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="feature-cards-container">
+            
+            <div class="feature-card">
+                <div class="card-image-wrapper">
+                    <img src="hw1.png" alt="Curated Gift Collections" class="card-image">
+                </div>
+                <p class="card-text">Curated Gift Collections</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-image-wrapper">
+                    <img src="hw2.png" alt="Personalization options" class="card-image">
+                </div>
+                <p class="card-text">Personalization options</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-image-wrapper">
+                    <img src="hw3.png" alt="Fast & Reliable Delivery" class="card-image">
+                </div>
+                <p class="card-text">Fast & Reliable Delivery</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-image-wrapper">
+                    <img src="hw4.png" alt="Easy & Secure Payments" class="card-image">
+                </div>
+                <p class="card-text">Easy & Secure Payments</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="featured-collections-section">
+    <div class="container">
+        <h2 class="section-title">Featured collections</h2>
+        <div class="product-cards-container">
+            
+            <div class="product-card">
+                <div class="card-image-wrapper">
+                    <img src="hc1.png" alt="The Picture Frame Set" class="product-image">
+                    <div class="heart-icon" data-liked="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="product-title">The Picture Frame Set</h3>
+                <p class="product-price">Rs: 1000 Per Package</p>
+                <div class="product-actions">
+                    <a href="cart.html" class="btn shop-now">Shop now</a>
+                    <a href="#" class="btn customize">Customize</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image-wrapper">
+                    <img src="hc2.png" alt="The Picture Frame Set" class="product-image">
+                    <div class="heart-icon" data-liked="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="product-title">The Picture Frame Set</h3>
+                <p class="product-price">Rs: 1000 Per Package</p>
+                <div class="product-actions">
+                    <a href="cart.html" class="btn shop-now">Shop now</a>
+                    <a href="#" class="btn customize">Customize</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="card-image-wrapper">
+                    <img src="hc1.png" alt="The Picture Frame Set" class="product-image">
+                    <div class="heart-icon" data-liked="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="product-title">The Picture Frame Set</h3>
+                <p class="product-price">Rs: 1000 Per Package</p>
+                <div class="product-actions">
+                    <a href="cart.html" class="btn shop-now">Shop now</a>
+                    <a href="#" class="btn customize">Customize</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-image-wrapper">
+                    <img src="hc1.png" alt="The Picture Frame Set" class="product-image">
+                    <div class="heart-icon" data-liked="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="product-title">The Picture Frame Set</h3>
+                <p class="product-price">Rs: 1000 Per Package</p>
+                <div class="product-actions">
+                    <a href="cart.html" class="btn shop-now">Shop now</a>
+                    <a href="#" class="btn customize">Customize</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="special-offer-section">
+    <div class="container">
+        <h2 class="section-title">Special offer & discounts</h2>
+        <div class="offer-content-wrapper">
+            
+            <div class="offer-text-area">
+                <p class="discount-header">
+                    <span class="season-text">SEASON</span>
+                    <span class="collections-text">COLLECTIONS</span> 
+                    <span class="get-text">GET</span>
+                    <span class="discount-percent">30%</span>
+                </p>
+                
+                <p class="offer-tagline">"Unwrap the Joy – Special Offers Just for You!"</p>
+                
+                <p class="offer-description">
+                    Celebrate every moment with thoughtful gifts at irresistible prices. Discover handpicked treasures for every occasion – now on limited-time discount!
+                </p>
+                </div>
+
+            <div class="offer-graphic-area">
+                <img src="hs1.png" alt="Special Offer 30% Discount" class="offer-graphic">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-accordion-container">
+            
+            <details class="faq-item" open>
+                <summary class="faq-question">
+                    <span class="question-number">1.</span> What types of gifts do you offer?
+                    <span class="dropdown-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </span>
+                </summary>
+                <div class="faq-answer">
+                    <p>We offer a wide range of gifts for all occasions—birthdays, anniversaries, weddings, corporate events, and more. Our collection includes personalized items, luxury hampers, home décor, custom keepsakes, and curated gift boxes.</p>
+                </div>
+            </details>
+
+            <hr class="faq-divider">
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="question-number">2.</span> Do you offer gift wrapping or personalized messages?
+                    <span class="dropdown-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </span>
+                </summary>
+                <div class="faq-answer">
+                    <p>Yes! We offer free gift wrapping and the option to include a personalized message with every order. Simply select the option during checkout.</p>
+                </div>
+            </details>
+
+            <hr class="faq-divider">
+
+            <details class="faq-item">
+                <summary class="faq-question">
+                    <span class="question-number">3.</span> How long does delivery take?
+                    <span class="dropdown-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </span>
+                </summary>
+                <div class="faq-answer">
+                    <p>Delivery times vary depending on your location and the product. Standard shipping usually takes 3–7 business days, while express shipping is available for 1–3 day delivery. Custom/personalized items may take an extra 1–2 days for processing.</p>
+                </div>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Select all the <details> elements in the accordion container
+    const faqItems = document.querySelectorAll('.faq-accordion-container .faq-item');
+
+    // Add a click listener to each <summary> element inside the <details>
+    faqItems.forEach(item => {
+        const summary = item.querySelector('.faq-question');
+        
+        summary.addEventListener('click', (event) => {
+            // Check if the current item is about to be opened
+            const isOpening = !item.open;
+
+            // If the item is opening, close all other open items first
+            if (isOpening) {
+                faqItems.forEach(otherItem => {
+                    // Check if the other item is open AND is not the current item
+                    if (otherItem.open && otherItem !== item) {
+                        otherItem.open = false; // Close the other item
+                    }
+                });
+            }
+            // Note: The click event itself will handle toggling the 'open' state 
+            // of the current item, so we don't need to manually set item.open here.
+        });
+    });
+});
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Get all heart icons
+    const heartIcons = document.querySelectorAll('.heart-icon');
+
+    // Loop through each heart icon and add a click event listener
+    heartIcons.forEach(heartIcon => {
+        heartIcon.addEventListener('click', () => {
+            // Toggle the 'liked' class on the heart icon
+            heartIcon.classList.toggle('liked');
+
+            // You can also update the data-liked attribute if you want to store state
+            const isLiked = heartIcon.classList.contains('liked');
+            heartIcon.dataset.liked = isLiked;
+
+            // Optional: You could send an AJAX request here to save the liked state to a server
+            // console.log(`Product liked state changed to: ${isLiked}`);
+        });
+    });
+});
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Get elements by their IDs
+            const bellIcon = document.getElementById('notification-bell');
+            const notificationBar = document.getElementById('delivery-notification');
+            const closeButton = document.getElementById('close-notification-btn');
+
+            // 2. Function to toggle the bar's visibility
+            function toggleNotificationBar() {
+                // The .hidden class controls whether it is visible or not
+                notificationBar.classList.toggle('hidden');
+            }
+
+            // 3. Event Listeners
+            
+            // Toggle visibility when the bell icon is clicked
+            if (bellIcon) {
+                bellIcon.addEventListener('click', toggleNotificationBar);
+            }
+            
+            // Hide the bar when the 'X' button is clicked
+            if (closeButton) {
+                closeButton.addEventListener('click', () => {
+                    notificationBar.classList.add('hidden'); 
+                });
+            }
+
+            console.log("Header interactivity scripts loaded.");
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-col logo-col">
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="VibeyGifts Logo" class="logo-image footer-logo-effect">
+                <span class="site-name">VibeyGifts</span>
+            </a>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-heading">Customer service</h3>
+            <ul>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Checkup</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Return</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Career</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3 class="footer-heading">Our information</h3>
+            <ul>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms & Condition</a></li>
+                <li><a href="#">Customer Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col contact-col">
+            <p><strong>Mobile:</strong> 123-456-789</p>
+            <p><strong>Email:</strong> Vibeygif@gmail.com</p>
+            <p><strong>Address:</strong> 12, north city-001</p>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp">&#x1F4F1;</a> <a href="#" class="social-icon facebook">&#x1F4F7;</a> <a href="#" class="social-icon instagram">&#x1F30C;</a> </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2025 Giftey. co. All rights reserved. 
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </div>
+</footer>
+</html>
